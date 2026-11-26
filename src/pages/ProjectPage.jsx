@@ -119,7 +119,7 @@ export default function ProjectPage() {
                   <img
                     src={iconImgFor(a.title)}
                     alt=""
-                    style={{ width: 100, height: 100, objectFit: "contain", margin: "0 auto 6px" }}
+                    style={{ width: 160, height: 160, objectFit: "contain", margin: "0 auto 6px" }}
                     onError={(e) => { e.currentTarget.style.display = "none"; }}
                   />
                   <div style={{ fontFamily: "Playfair Display", fontSize: 14.5, color: "var(--navy)", marginBottom: 6 }}>{a.title}</div>
@@ -170,9 +170,9 @@ export default function ProjectPage() {
         <div className="container">
           <div className="eyebrow center" style={{ textAlign: "center" }}>Walk Through {p.name}</div>
           <h2 className="h2 center" style={{ marginBottom: 40 }}>A Closer Look.</h2>
-          <div className="grid grid-4">
-            {[p.heroImg, IMG.aboutHero, IMG.heroHome, IMG.pearlCity].map((src, i) => (
-              <img key={i} src={src} alt={`${p.name} ${i + 1}`} style={{ width: "100%", height: 150, objectFit: "cover", borderRadius: 4, display: "block" }} />
+          <div className="grid grid-3">
+            {(p.gallery || [p.heroImg, IMG.aboutHero, IMG.heroHome, IMG.pearlCity]).map((src, i) => (
+              <img key={i} src={src} alt={`${p.name} ${i + 1}`} style={{ width: "100%", height: 280, objectFit: "cover", borderRadius: 4, display: "block" }} />
             ))}
           </div>
         </div>
