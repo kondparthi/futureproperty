@@ -134,7 +134,7 @@ export default function Home() {
 
           <div style={{ position: "relative" }}>
             <div className="dot-outline" style={{ top: -30, left: -50, width: 260, height: 260 }} />
-            <div style={{ position: "relative", borderRadius: 4, overflow: "hidden", maxWidth: 360, marginLeft: "auto", boxShadow: "0 30px 60px rgba(0,0,0,.15)" }}>
+            <div style={{ position: "relative", borderRadius: 4, overflow: "hidden", maxWidth: 560, marginLeft: "auto", boxShadow: "0 30px 60px rgba(0,0,0,.15)" }}>
               <img src={IMG.aboutHero} alt="A Future Property Group community" style={{ width: "100%", height: 440, objectFit: "cover", display: "block" }} />
               <div style={{ position: "absolute", top: 26, left: 24, fontFamily: "Playfair Display", color: "#fff", fontSize: 19, lineHeight: 1.3 }}>
                 A TRADITION<br />OF TRUST
