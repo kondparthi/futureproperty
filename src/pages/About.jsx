@@ -30,8 +30,8 @@ const MILESTONES = [
 
 const TEAM = [
   { name: "K Syam Sundaran", title: "CEO", img: "/team/shyam.png" },
-  { name: "Syed Najam", title: "Managing Partner", img: null },   // add e.g. "/team/najam.png" when photo is available
-  { name: "R Ajay Babu", title: "Managing Partner", img: null },  // add e.g. "/team/ajay.png" when photo is available
+  { name: "Syed Najam", title: "Managing Partner", img: "/team/syednajam.png" },   // add e.g. "/team/najam.png" when photo is available
+  { name: "R Ajay Babu", title: "Managing Partner", img: "/team/ajaybabu.png" },  // add e.g. "/team/ajay.png" when photo is available
 ];
 
 /* Round photo with graceful fallback to a person icon if the image is missing */
