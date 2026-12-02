@@ -222,7 +222,8 @@ button { font-family: inherit; }
 
 /* Header */
 .site-header { position: fixed; top: 0; left: 0; right: 0; z-index: 200; transition: all .25s ease; padding: 16px 0; }
-.site-header.scrolled { background: rgba(0,19,54,0.96); box-shadow: 0 2px 18px rgba(0,0,0,.1); }
+.site-header.scrolled { background: rgb(211 221 240 / 84%); box-shadow: 0 2px 18px rgba(0,0,0,.1); }
+.site-header.scrolled nav a { color: #000; font-weight: 600; }
 .header-inner { display: flex; align-items: center; justify-content: space-between; }
 .brand { display: flex; align-items: center; gap: 12px; }
 .brand img { height: 90px; max-height: 12vw; }
