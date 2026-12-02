@@ -28,6 +28,30 @@ const MILESTONES = [
   { num: "05", name: "Park Heights", location: "Atmakur, Mangalagiri", desc: "85 apartments close to AIIMS Hospital, extending our AP Capital Region portfolio with a more intimate residential setting.", img: IMG.parkHeights },
 ];
 
+const TEAM = [
+  { name: "K Syam Sundaran", title: "CEO", img: "/team/shyam.png" },
+  { name: "Syed Najam", title: "Managing Partner", img: null },   // add e.g. "/team/najam.png" when photo is available
+  { name: "R Ajay Babu", title: "Managing Partner", img: null },  // add e.g. "/team/ajay.png" when photo is available
+];
+
+/* Round photo with graceful fallback to a person icon if the image is missing */
+function Avatar({ src, alt, size }) {
+  const [failed, setFailed] = useState(false);
+  const ring = { width: size, height: size, borderRadius: "50%", overflow: "hidden", margin: "0 auto", flexShrink: 0 };
+  if (src && !failed) {
+    return (
+      <div style={{ ...ring, border: "1px solid var(--line)" }}>
+        <img src={src} alt={alt} onError={() => setFailed(true)} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center top", display: "block" }} />
+      </div>
+    );
+  }
+  return (
+    <div style={{ ...ring, background: "var(--cream)", border: "1px solid var(--line)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+      <User size={size * 0.4} color="var(--navy)" strokeWidth={1.2} />
+    </div>
+  );
+}
+
 const PRESS = [
   { title: "Why Shankarpally Is Emerging as Hyderabad's Next Growth Corridor", desc: "A look at the roads, infrastructure and proposed developments putting the Shankarpally–Vikarabad belt on the map.", img: "https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=600&q=80" },
   { title: "Inside A Little Hyderabad: The Idea Behind Pearl City", desc: "How Pearl City reimagines the city's culture and heritage as a residential community.", img: "https://images.unsplash.com/photo-1449034446853-66c86144b0ad?w=600&q=80" },
@@ -135,22 +159,27 @@ export default function About() {
       {/* Leadership That Delivers — structure only; names/photos are placeholders for the client to supply */}
       <section className="section bg-cream">
         <div className="container grid grid-2" style={{ alignItems: "center" }}>
-          <div style={{
-            width: 220, height: 220, borderRadius: "50%", background: "var(--navy)",
-            display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto",
-          }}>
-            <User size={90} color="rgba(255,255,255,.85)" strokeWidth={1.2} />
-          </div>
+          <Avatar src="/team/ramakrishna.png" alt="Rama Krishna Pasupuleti" size={460} />
           <div>
             <div className="eyebrow">Leadership That Delivers</div>
-            <h2 className="h2">Thirty Years of Intent, Carried Forward.</h2>
+            <h2 className="h2">Guided by a Longer View.</h2>
             <p className="lead" style={{ fontSize: 14.5 }}>
-              Every Future Property Group development reflects a simple discipline: choose the right
-              place, plan it with purpose, and see it through. That responsibility sits with the
-              people who lead the company day to day.
+              At Future Property Group, every development begins with a simple belief: a property is
+              more than land, it is a location, a way of living and a future. That belief shapes how
+              we choose our sites, how we plan our communities and how we see each project through.
             </p>
-            <div style={{ fontFamily: "Playfair Display", fontSize: 17, color: "var(--navy)", marginTop: 20 }}>[Leader Name]</div>
-            <div style={{ fontFamily: "Poppins", fontSize: 13, color: "var(--gray)" }}>[Title — e.g. Founder &amp; Managing Director]</div>
+            <p className="lead" style={{ fontSize: 14.5 }}>
+              Under the leadership of our Chairman and Managing Director, the company has grown to
+              five residential communities across Hyderabad's western growth corridors and the AP
+              Capital Region, from villa-plot and bungalow-plot communities to open plots and
+              ready apartments. Each is planned around connectivity, infrastructure, open spaces and
+              the everyday experience of the people who will live there.
+            </p>
+            <p style={{ fontFamily: "Playfair Display", fontStyle: "italic", fontSize: 17, color: "var(--navy)", lineHeight: 1.6, borderLeft: "3px solid var(--red)", paddingLeft: 16, margin: "22px 0" }}>
+              &ldquo;We choose places for where they are heading, and plan them so they are ready when the future arrives.&rdquo;
+            </p>
+            <div style={{ fontFamily: "Playfair Display", fontSize: 17, color: "var(--navy)", marginTop: 20 }}>Rama Krishna Pasupuleti</div>
+            <div style={{ fontFamily: "Poppins", fontSize: 13, color: "var(--gray)" }}>Chairman and Managing Director</div>
           </div>
         </div>
       </section>
@@ -163,17 +192,12 @@ export default function About() {
           <p className="lead center" style={{ marginBottom: 40 }}>
             The team steering location decisions, planning and delivery across every FPG address.
           </p>
-          <div className="grid grid-4">
-            {[1, 2, 3, 4].map(i => (
+          <div className="grid grid-3" style={{ maxWidth: 900, margin: "0 auto" }}>
+            {TEAM.map((t, i) => (
               <div key={i} style={{ textAlign: "center" }}>
-                <div style={{
-                  width: 110, height: 110, borderRadius: "50%", background: "var(--cream)", margin: "0 auto 16px",
-                  display: "flex", alignItems: "center", justifyContent: "center", border: "1px solid var(--line)",
-                }}>
-                  <User size={44} color="var(--navy)" strokeWidth={1.2} />
-                </div>
-                <div style={{ fontFamily: "Playfair Display", fontSize: 15, color: "var(--navy)" }}>[Team Member]</div>
-                <div style={{ fontFamily: "Poppins", fontSize: 12.5, color: "var(--gray)" }}>[Title]</div>
+                <div style={{ marginBottom: 16 }}><Avatar src={t.img} alt={t.name} size={250} /></div>
+                <div style={{ fontFamily: "Playfair Display", fontSize: 17, color: "var(--navy)" }}>{t.name}</div>
+                <div style={{ fontFamily: "Poppins", fontSize: 13, color: "var(--red)", marginTop: 2 }}>{t.title}</div>
               </div>
             ))}
           </div>
