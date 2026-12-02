@@ -20,6 +20,64 @@ function iconImgFor(title) {
   return `/icons/${clean}.png`;
 }
 
+/* Per-project layout image + brochure paths, following the file naming used in /public:
+   Hill City      -> /projects/hillcity_layout.png , /pdf/Hill_City_brochures.pdf
+   Srikara Homes  -> /projects/srikarahomes_layout.png , /pdf/Srikara_Homes_brochures.pdf
+   A project can override either with `layout` / `brochure` in projects.js. */
+const layoutFor = (p) => p.layout || `/projects/${p.slug.replace(/-/g, "")}_layout.png`;
+const brochureFor = (p) => p.brochure || `/pdf/${p.name.trim().replace(/\s+/g, "_")}_brochures.pdf`;
+
+function BrochureModal({ project, onClose }) {
+  const [done, setDone] = useState(false);
+  const [form, setForm] = useState({ name: "", phone: "", email: "", location: "" });
+  const brochure = brochureFor(project);
+  const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
+
+  const submit = (e) => {
+    e.preventDefault();
+    // Open synchronously inside the click handler so browsers don't block the popup
+    window.open(brochure, "_blank", "noopener");
+    setDone(true);
+  };
+
+  const field = { width: "100%", padding: "12px 14px", border: "1px solid var(--line)", borderRadius: 3, fontFamily: "Poppins, sans-serif", fontSize: 14, boxSizing: "border-box" };
+  const label = { display: "block", fontFamily: "Poppins, sans-serif", fontSize: 13, color: "var(--navy)", marginBottom: 6 };
+
+  return (
+    <div
+      onClick={onClose}
+      style={{ position: "fixed", inset: 0, background: "rgba(0,18,50,.65)", zIndex: 1000, display: "flex", alignItems: "center", justifyContent: "center", padding: 16 }}
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        style={{ background: "#fff", borderRadius: 6, width: "100%", maxWidth: 460, maxHeight: "92vh", overflowY: "auto", padding: "32px 28px", position: "relative" }}
+      >
+        <button onClick={onClose} aria-label="Close" style={{ position: "absolute", top: 10, right: 14, background: "none", border: "none", fontSize: 26, lineHeight: 1, cursor: "pointer", color: "var(--navy)" }}>&times;</button>
+        <h3 className="h3" style={{ marginTop: 0 }}>Download {project.name} Brochure</h3>
+        {done ? (
+          <div>
+            <div style={{ padding: "18px 18px", background: "var(--cream)", borderLeft: "3px solid var(--red)", fontFamily: "Poppins, sans-serif", fontSize: 14, color: "var(--navy)", marginBottom: 18 }}>
+              Thank you, {form.name}! Your brochure should have opened in a new tab.
+            </div>
+            <a href={brochure} target="_blank" rel="noopener noreferrer" download className="btn btn-primary" style={{ width: "100%", justifyContent: "center", boxSizing: "border-box" }}>
+              View / Download Brochure
+            </a>
+          </div>
+        ) : (
+          <form onSubmit={submit}>
+            <p style={{ fontFamily: "Poppins, sans-serif", fontSize: 13, color: "var(--gray)", marginTop: 0 }}>Share your details to view the brochure.</p>
+            <div style={{ marginBottom: 14 }}><label style={label}>Name *</label><input style={field} type="text" placeholder="Enter your name" required value={form.name} onChange={set("name")} /></div>
+            <div style={{ marginBottom: 14 }}><label style={label}>Phone Number *</label><input style={field} type="tel" placeholder="Enter your phone number" required pattern="[0-9+\-\s]{8,15}" title="Enter a valid phone number" value={form.phone} onChange={set("phone")} /></div>
+            <div style={{ marginBottom: 14 }}><label style={label}>Email</label><input style={field} type="email" placeholder="Enter your email" value={form.email} onChange={set("email")} /></div>
+            <div style={{ marginBottom: 20 }}><label style={label}>Location</label><input style={field} type="text" placeholder="Enter your location" value={form.location} onChange={set("location")} /></div>
+            <button type="submit" className="btn btn-primary" style={{ width: "100%", justifyContent: "center" }}>Submit</button>
+          </form>
+        )}
+      </div>
+    </div>
+  );
+}
+
 function ConnectivityListLocal({ items }) {
   if (!items || !items.length) return null;
   return (
@@ -39,6 +97,10 @@ export default function ProjectPage() {
   const p = getProjectBySlug(slug);
   const [openFaq, setOpenFaq] = useState(0);
   const [submitted, setSubmitted] = useState(false);
+  const [showBrochure, setShowBrochure] = useState(false);
+  const [layoutMissing, setLayoutMissing] = useState(false);
+
+  React.useEffect(() => { setLayoutMissing(false); }, [slug]);
 
   if (!p) return <Navigate to="/" replace />;
 
@@ -101,6 +163,7 @@ export default function ProjectPage() {
             <div className="btn-row">
               <Link to="/contact" className="btn btn-primary">Enquire Now</Link>
               <a href="#location" className="btn btn-outline">View Location</a>
+              <button type="button" onClick={() => setShowBrochure(true)} className="btn btn-outline" style={{ cursor: "pointer" }}>Download Brochure</button>
             </div>
           </div>
         </div>
@@ -150,16 +213,32 @@ export default function ProjectPage() {
                 ))}
               </ul>
             </div>
-            <div style={{
-              background: "var(--cream)", border: "1px dashed var(--line)", borderRadius: 4,
-              display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center",
-              padding: "40px 30px", textAlign: "center",
-            }}>
-              <Layers size={36} color="var(--navy)" strokeWidth={1.3} style={{ marginBottom: 14 }} />
-              <div style={{ fontFamily: "Playfair Display", color: "var(--navy)", fontSize: 16, marginBottom: 6 }}>Detailed Master Plan</div>
-              <div style={{ fontFamily: "Poppins", fontWeight: 300, fontSize: 13, color: "var(--gray)", maxWidth: 260 }}>
-                Available on request — reach out to our team for the full site layout.
-              </div>
+            <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+              {!layoutMissing ? (
+                <a href={layoutFor(p)} target="_blank" rel="noopener noreferrer" title="Click to enlarge" style={{ display: "block", border: "1px solid var(--line)", borderRadius: 4, overflow: "hidden", background: "#fff" }}>
+                  <img
+                    src={layoutFor(p)}
+                    alt={`${p.name} layout plan`}
+                    style={{ width: "100%", display: "block", objectFit: "contain" }}
+                    onError={() => setLayoutMissing(true)}
+                  />
+                </a>
+              ) : (
+                <div style={{
+                  background: "var(--cream)", border: "1px dashed var(--line)", borderRadius: 4,
+                  display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center",
+                  padding: "40px 30px", textAlign: "center", flex: 1,
+                }}>
+                  <Layers size={36} color="var(--navy)" strokeWidth={1.3} style={{ marginBottom: 14 }} />
+                  <div style={{ fontFamily: "Playfair Display", color: "var(--navy)", fontSize: 16, marginBottom: 6 }}>Detailed Master Plan</div>
+                  <div style={{ fontFamily: "Poppins", fontWeight: 300, fontSize: 13, color: "var(--gray)", maxWidth: 260 }}>
+                    Available on request — reach out to our team for the full site layout.
+                  </div>
+                </div>
+              )}
+              <button type="button" onClick={() => setShowBrochure(true)} className="btn btn-primary" style={{ cursor: "pointer", justifyContent: "center" }}>
+                Download Brochure
+              </button>
             </div>
           </div>
         </div>
@@ -272,6 +351,8 @@ export default function ProjectPage() {
 
       {/* Closing */}
       <ClosingCTA title={p.closingTitle} paragraphs={p.closingParagraphs} ctas={p.ctas} />
+
+      {showBrochure && <BrochureModal project={p} onClose={() => setShowBrochure(false)} />}
 
       {/* Other projects */}
       <section className="section">
